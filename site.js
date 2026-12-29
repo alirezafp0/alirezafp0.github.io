@@ -38,10 +38,13 @@ park:'<rect width="400" height="260" fill="#2a2f38"/>'+A3(6,i=>`<path d="M${20+i
 const tile=(p,i)=>{const m=(p.media||[]).find(m=>src(m.src)&&!vid(m)),art=TH[p.demo];return`<a class="tile" href="#${esc(p.id)}" data-f="${esc((p.fields||[]).join(' '))}">${art&&(p.demo==='tri'||p.demo==='beam'||!m)?`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art}</svg>`:m?`<img src="${src(m.src)}" alt=""${/machine/.test(m.src)?' class="fit"':''}${i>5?' loading="lazy"':''}>`:''}<span>${esc(p.title)}</span></a>`};
 const ST=['Want to learn','Learning','Practised','Used in a project'],day=x=>{const[y,m,d]=String(x||'').split('-').map(Number);return y?new Date(y,m-1,d).toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}):''};
 let ro;
+// The hadith under the menu. Nothing is drawn until there is a text.
+const hl=h=>[['ar','rtl'],['fa','rtl'],['en','ltr']].filter(([l])=>h?.[l]?.trim()).map(([l,d])=>`<p lang="${l}" dir="${d}">${esc(h[l].trim())}</p>`).join('');
+const had=h=>{const t=hl(h);return t?`<section class="hd" aria-label="Hadith"><blockquote>${t}${h.src?.trim()?`<footer dir="auto">${esc(h.src.trim())}</footer>`:''}</blockquote></section>`:''};
 const render=(D,own)=>{const on=(D.projects||[]).filter(p=>!p.hide),full=on.filter(p=>p.size!=='small'),small=on.filter(p=>p.size==='small'),now=D.now||[],L=now.filter(x=>x.type==='log').sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,6),S=now.filter(x=>x.type==='skill'),G=now.filter(x=>x.type==='goal');
 EM=/^[^\s@<>"]+@[^\s@<>"]+$/.test(D.email||'')?D.email:'';const sv=(D.services||[]).filter(x=>!x.hide),gh=https(D.github)?D.github:'',LI='https://www.linkedin.com/in/alireza-farahmandpour-3a9b441b8';
 $('site').innerHTML=`${own||''}<div class="top"><nav aria-label="Sections"><a class="logo" href="#site" aria-label="Top of the page"><img src="af313-logo.webp" width="470" height="280" alt="AF 313 logo"></a><a href="#projects">Projects</a>${D.papers?.length?'<a href="#research">Research</a>':''}<a href="#skills">Skills</a>${sv.length?'<a href="#services">Services</a>':''}<a href="#education">Education</a><a href="#contact">Contact</a></nav></div>
-<header class="band hero"><div class="in"><div class="g"><div><h1>Alireza Farahmandpour</h1>${para(D.lead)}
+${had(D.hadith)}<header class="band hero"><div class="in"><div class="g"><div><h1>Alireza Farahmandpour</h1>${para(D.lead)}
 <div class="btns"><a class="b f" href="#projects">Explore projects</a><a class="b" href="#contact">Get in touch</a><a class="b" href="${LI}">LinkedIn</a>${gh?`<a class="b" href="${esc(gh)}">GitHub</a>`:''}</div></div>
 <div class="scope">
 <canvas id="pic" role="img" aria-label="A mountain and water scene drawn in scan lines, with one line highlighted"></canvas>
